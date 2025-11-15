@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../shared/validate_token.js"></script>
+    <script src="../shared/util.js"></script>
+    <link rel="stylesheet" href="../shared/product_style.css">
+</head>
+<body>
+    <div id="parent"></div>
+    <div id="order">
+        <div id="total"></div></div>
+        <button>Place Order</button>
+<script>
+    loadMenu("customer")
+    parentobj=document.getElementById("parent")
+    async function loadCart(){
+    const responseData=await callAPI("product/getcart","get", {})
+    console.log(responseData)
+        total=0
+    for(i=0;i<responseData.data.length; i++){
+        console.log(responseData.data[i])
+        total+=responseData.data[i].price
+        parentobj. innerHTML+= `<div class='pdt-card'>
+            <div class='name'>${responseData.data[i].name}</div>
+            <div class='price'>${responseData.data[i].price}</div>
+            <div class='detail'>${responseData.data[i].detail}</div>
+            <div class='owner'>${responseData.data[i].owner}</div>
+            <div class='action'>
+                <button onclick='removeCart(${responseData.data[i].pid})''>Remove cart</button>
+            </div>
+            </div>`
+    }
+    totalObj=document.getElementById("total")
+    totalObj.innerHTML=total
+}
+loadCart()
+</script>
+
+</body>
+</html>

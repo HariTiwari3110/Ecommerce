@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vendor Products</title>
+    <script src="../shared/validate_token.js"></script>
+    <script src="../shared/util.js"></script>
+    <link rel="stylesheet" href="../shared/product_style.css">
+    
+</head>
+<body>
+    <h1>My Products</h1>
+    <div id="parent"></div>
+
+    <script>
+
+    loadMenu("vendor")
+
+    parentobj=document.getElementById("parent")
+    async function loadData(){
+    const responseData=await callAPI("product/get","get",{})
+    console.log(responseData)
+
+        for(i=0;i<responseData.data.length; i++){
+        console.log(responseData.data[i])
+        parentobj. innerHTML+=`<div class='pdt-card'>
+            <div class='name'>${responseData.data[i].name}</div>
+            <ḓiv class='price'>${responseData.data[i].price}</div>
+            <div class='detail'>${responseData.data[i].detail}</div>
+            <div class='owner'>${responseData.data[i].owner}</div>
+            <div class='action'>
+            <button>Edit</button>
+            <button>Delete</button>
+            </div>
+
+        </div>`
+    }
+}
+        loadData();
+    </script>
+</body>
+</html>

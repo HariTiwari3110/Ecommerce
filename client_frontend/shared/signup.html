@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="util.js"></script>
+</head>
+<body>
+<form method="post" onsubmit="signup();return false;">
+
+<input type="text" required id="uname" placeholder="Username">
+<input type="password" required id="upass" placeholder="Password">
+<select id="urole">
+<option value="Vendor">Vendor</option>
+<option value="Customer">Customer</option>
+</select>
+
+<button>Signup</button>
+</form>
+<script>
+unameobj=document.getElementById("uname");
+upassobj=document.getElementById("upass");
+uroleobj=document.getElementById("urole");
+
+async function signup()
+{
+const payload={username:unameobj.value,password:upassobj.value,role:uroleobj.value}
+
+console.log(payload)
+
+responseData=await callAPI("auth/signup","POST",payload)
+console.log(responseData)
+}
+</script>
+</body>
+</html>

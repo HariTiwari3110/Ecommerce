@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        body {
+            background-color: #fdf6e3;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .vh-nav {
+            background-color: #1f3b4d;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vh-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .vh-btn {
+            padding: 6px 14px;
+            border: 1px solid #555;
+            background-color: #e7e7e7;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .vh-btn:hover {
+            background-color: #dcdcdc;
+        }
+
+        .vh-danger {
+            background-color: #c94a4a;
+            color: white;
+            border: 1px solid #a03030;
+        }
+
+        .vh-danger:hover {
+            background-color: #b43d3d;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .vh-msg {
+            margin-top: 30px;
+            text-align: center;
+            color: #333;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="vh-nav">
+        <div class="vh-links">
+
+            <div>
+                <a href="./customerhome.html">
+                    <button class="vh-btn">View Products</button>
+                </a>
+            </div>
+
+            <div>
+                <a href="./customercart.html">
+                    <button class="vh-btn">View Cart</button>
+                </a>
+            </div>
+
+            <div>
+                <a href="./customerOrders.html">
+                    <button class="vh-btn">Track Orders</button>
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <a href="../shared/logout.html">
+                <button class="vh-btn vh-danger">Logout</button>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="vh-msg">
+        Welcome Vendor! Manage your store here.
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="util.js"></script>
+</head>
+<body>
+<form onsubmit="login(event)">
+    <input type="text" required id="uname" placeholder="Username">
+    <input type="password" required id="upass" placeholder="Password">
+    <button>Login</button>
+</form>
+
+<script>
+const unameObj = document.getElementById("uname");
+const upassObj = document.getElementById("upass");
+
+async function login(event) {
+    event.preventDefault(); // prevent form from submitting
+
+    const payload = {
+        username: unameObj.value,
+        password: upassObj.value
+    };
+
+    console.log("Login payload:", payload);
+
+    try {
+        const responseData = await callAPI("auth/login", "POST", payload);
+
+        console.log("Login response:", responseData);
+        alert(responseData.message);
+
+        if (responseData.error === false) {
+            // ✅ store token
+            sessionStorage.setItem("token", responseData.token);
+            sessionStorage.setItem("userInfo", JSON.stringify(responseData.data));
+
+            // ✅ redirect based on role
+            const role = responseData.data.role.toLowerCase();
+            if (role === "vendor") {
+                location.href = "../vendor/vendorhome.html";
+            } else if (role === "customer") {
+                location.href = "../customer/customerhome.html";
+            }
+        }
+    } catch (err) {
+        console.error("Login error:", err);
+        alert("Login failed: " + err.message);
+    }
+}
+</script>
+</body>
+</html>
